@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { performance } from 'perf_hooks';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -30,13 +31,23 @@ function solvePart2(input) {
  */
 function main() {
   const input = fs.readFileSync(path.join(__dirname, 'input.txt'), 'utf-8');
-
   console.log(`=========== Day {{dayNumber}} ===========`)
+  
   console.log('--- Part 1 ---');
-  console.log('Solution:', solvePart1(input));
+  const p1Start = performance.now();
+  const p1Solution = solvePart1(input);
+  const p1End = performance.now();
+  console.log('Solution:', p1Solution);
+  console.log(`Time: ${(p1End - p1Start).toFixed(3)}ms`);
+  
   console.log('\n--- Part 2 ---');
-  console.log('Solution:', solvePart2(input));
-  console.log('=====================================')
+  const p2Start = performance.now();
+  const p2Solution = solvePart2(input);
+  const p2End = performance.now();
+  console.log('Solution:', p2Solution);
+  console.log(`Time: ${(p2End - p2Start).toFixed(3)}ms`);
+  
+  console.log('===================================== \n\n')
 }
 
 main();

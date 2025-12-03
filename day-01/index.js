@@ -62,10 +62,19 @@ function main() {
 
   console.log(`=========== Day 01 ===========`)
   console.log('--- Part 1 ---');
-  console.log('Solution:', solvePart1(input));
+  const p1Start = performance.now();
+  const p1Solution = solvePart1(input);
+  const p1End = performance.now();
+  console.log('Solution:', p1Solution);
+  console.log(`Time: ${(p1End - p1Start).toFixed(3)}ms`);
+  
   console.log('\n--- Part 2 ---');
-  console.log('Solution:', solvePart2(input));
-  console.log('=====================================')
+  const p2Start = performance.now();
+  const p2Solution = solvePart2(input);
+  const p2End = performance.now();
+  console.log('Solution:', p2Solution);
+  console.log(`Time: ${(p2End - p2Start).toFixed(3)}ms`);
+  console.log('=====================================\n\n')
 }
 
 main();

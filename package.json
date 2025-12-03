@@ -4,7 +4,6 @@
   "description": "Advent of Code solutions",
   "main": "index.js",
   "type": "module",
-  "packageManager": "yarn@4.2.2",
   "scripts": {
     "setup-day": "node scripts/setup-day.js",
     "all-days": "yarn 01 && yarn 02",
