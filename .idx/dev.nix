@@ -9,6 +9,7 @@
     # pkgs.python311
     # pkgs.python311Packages.pip
     pkgs.nodejs_20
+    pkgs.yarn-berry
     # pkgs.nodePackages.nodemon
   ];
   # Sets environment variables in the workspace
@@ -39,15 +40,13 @@
     workspace = {
       # Runs when a workspace is first created
       onCreate = {
-        # Example: install JS dependencies from NPM
-        # npm-install = "npm install";
         # Open editors for the following files by default, if they exist:
         default.openFiles = [ ".idx/dev.nix" "README.md" ];
       };
       # Runs when the workspace is (re)started
       onStart = {
-        # Example: start a background task to watch and re-build backend code
-        # watch-backend = "npm run watch-backend";
+        # Install JS dependencies using the yarn version defined in package.json
+        yarn-install = "yarn install";
       };
     };
   };

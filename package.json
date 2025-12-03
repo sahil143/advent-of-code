@@ -4,10 +4,11 @@
   "description": "Advent of Code solutions",
   "main": "index.js",
   "type": "module",
+  "packageManager": "yarn@4.2.2",
   "scripts": {
     "setup-day": "node scripts/setup-day.js",
     "01": "node day-01/index.js",
-    "all-days": "npm run 01"
+    "all-days": "yarn run 01"
   },
   "keywords": [],
   "author": "",
