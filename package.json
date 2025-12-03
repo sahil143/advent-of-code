@@ -7,8 +7,9 @@
   "packageManager": "yarn@4.2.2",
   "scripts": {
     "setup-day": "node scripts/setup-day.js",
+    "all-days": "yarn 01 && yarn 02",
     "01": "node day-01/index.js",
-    "all-days": "yarn run 01"
+    "02": "node day-02/index.js"
   },
   "keywords": [],
   "author": "",
