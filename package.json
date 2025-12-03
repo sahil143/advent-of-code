@@ -5,16 +5,11 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "test": "node --experimental-vm-modules node_modules/.bin/jest",
-    "setup-day": "node scripts/setup-day.js"
+    "setup-day": "node scripts/setup-day.js",
+    "01": "node day-01/index.js",
+    "all-days": "npm run 01"
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
-  "devDependencies": {
-    "jest": "^29.7.0",
-    "@babel/core": "^7.24.7",
-    "@babel/preset-env": "^7.24.7",
-    "babel-jest": "^29.7.0"
-  }
+  "license": "ISC"
 }
