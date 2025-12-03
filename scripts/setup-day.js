@@ -19,14 +19,32 @@ if (fs.existsSync(dayDir)) {
   process.exit(1);
 }
 
+// Create directory and create files from templates
 fs.mkdirSync(dayDir);
 
-fs.copyFileSync(path.join(__dirname, '../templates/index.js'), path.join(dayDir, 'index.js'));
-
-let testContent = fs.readFileSync(path.join(__dirname, '../templates/index.template-test.js'), 'utf-8');
-testContent = testContent.replace('Day X', `Day ${day}`);
-fs.writeFileSync(path.join(dayDir, 'index.test.js'), testContent);
+// Read template, replace placeholder, and write to new file
+const templateContent = fs.readFileSync(path.join(__dirname, '../templates/index.js'), 'utf-8');
+const newContent = templateContent.replace('{{dayNumber}}', day);
+fs.writeFileSync(path.join(dayDir, 'index.js'), newContent);
 
 fs.writeFileSync(path.join(dayDir, 'input.txt'), '');
 
+// Update package.json
+const packageJsonPath = path.join(__dirname, '../package.json');
+const packageJson = JSON.parse(fs.readFileSync(packageJsonPath, 'utf-8'));
+
+// Add the script for the new day
+const dayScriptName = day;
+packageJson.scripts[dayScriptName] = `node day-${day}/index.js`;
+
+// Update the 'all-days' script
+const allDaysScript = Object.keys(packageJson.scripts)
+  .filter(key => !isNaN(parseInt(key, 10)))
+  .map(key => `npm run ${key}`)
+  .join(' && ');
+packageJson.scripts['all-days'] = allDaysScript;
+
+fs.writeFileSync(packageJsonPath, JSON.stringify(packageJson, null, 2));
+
 console.log(`Successfully set up day ${day}`);
+console.log(`Added script '${dayScriptName}' and updated 'all-days' script in package.json`);
