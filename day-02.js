@@ -7,7 +7,7 @@ const __dirname = path.dirname(__filename);
 
 const checkIfRepeatingSequence = (input) => {
   const numbers = input.toString();
-  if(numbers[0] === '0') {
+  if (numbers[0] === '0') {
     return true;
   }
   const n = numbers.length;
@@ -25,10 +25,10 @@ const checkIfRepeatingSequence = (input) => {
 
 const checkIfElfMadeAInvalidNumbers = (input) => {
   const number = input.toString();
-  if(number[0] === '0') {
+  if (number[0] === '0') {
     return true;
   }
-  if(number.length % 2 === 0 && number.slice(0, (number.length / 2)) === number.slice((number.length / 2))) {
+  if (number.length % 2 === 0 && number.slice(0, (number.length / 2)) === number.slice((number.length / 2))) {
     return true
   }
 
@@ -81,7 +81,8 @@ const parseInput = (i) => i.split(',').map((r) => [Number(r.split('-')[0]), Numb
  * Main function to run the solutions.
  */
 function main() {
-  const input = fs.readFileSync(path.join(__dirname, 'input.txt'), 'utf-8');
+  const inputFileName = path.basename(__filename, '.js') + '.input.txt';
+  const input = fs.readFileSync(path.join(__dirname, inputFileName), 'utf-8');
   const parsedInput = parseInput(input);
 
   console.log(`=========== Day 02 ===========`)
@@ -91,7 +92,7 @@ function main() {
   const p1End = performance.now();
   console.log('Solution:', p1Solution);
   console.log(`Time: ${(p1End - p1Start).toFixed(3)}ms`);
-  
+
   console.log('\n--- Part 2 ---');
   const p2Start = performance.now();
   const p2Solution = solvePart2(parsedInput);

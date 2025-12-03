@@ -12,22 +12,19 @@ if (!day) {
   process.exit(1);
 }
 
-const dayDir = path.join(__dirname, `../day-${day}`);
+const dayFilePath = path.join(__dirname, `../day-${day}.js`);
 
-if (fs.existsSync(dayDir)) {
-  console.error(`Directory for day ${day} already exists`);
+if (fs.existsSync(dayFilePath)) {
+  console.error(`File for day ${day} already exists`);
   process.exit(1);
 }
-
-// Create directory and create files from templates
-fs.mkdirSync(dayDir);
 
 // Read template, replace placeholder, and write to new file
 const templateContent = fs.readFileSync(path.join(__dirname, '../templates/index.js'), 'utf-8');
 const newContent = templateContent.replace('{{dayNumber}}', day);
-fs.writeFileSync(path.join(dayDir, 'index.js'), newContent);
+fs.writeFileSync(dayFilePath, newContent);
 
-fs.writeFileSync(path.join(dayDir, 'input.txt'), '');
+fs.writeFileSync(path.join(__dirname, `../day-${day}.input.txt`), '');
 
 // Update package.json
 const packageJsonPath = path.join(__dirname, '../package.json');
@@ -35,7 +32,7 @@ const packageJson = JSON.parse(fs.readFileSync(packageJsonPath, 'utf-8'));
 
 // Add the script for the new day
 const dayScriptName = day;
-packageJson.scripts[dayScriptName] = `node day-${day}/index.js`;
+packageJson.scripts[dayScriptName] = `node day-${day}.js`;
 
 // Update the 'all-days' script
 const allDaysScript = Object.keys(packageJson.scripts)

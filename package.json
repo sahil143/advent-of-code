@@ -7,8 +7,8 @@
   "scripts": {
     "setup-day": "node scripts/setup-day.js",
     "all-days": "yarn 01 && yarn 02",
-    "01": "node day-01/index.js",
-    "02": "node day-02/index.js"
+    "01": "node day-01.js",
+    "02": "node day-02.js"
   },
   "keywords": [],
   "author": "",

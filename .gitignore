@@ -29,3 +29,5 @@ yarn-error.log*
 
 input.txt
 .pnp.*
+
+*.input.txt
