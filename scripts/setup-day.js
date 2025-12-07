@@ -37,9 +37,8 @@ packageJson.scripts[dayScriptName] = `node day-${day}.js`;
 // Update the 'all-days' script
 const allDaysScript = Object.keys(packageJson.scripts)
   .filter(key => !isNaN(parseInt(key, 10)))
-  .map(key => `npm run ${key}`)
-  .join(' && ');
-packageJson.scripts['all-days'] = allDaysScript;
+  .join(' ');
+packageJson.scripts['all-days'] = `run-s ${allDaysScript}`;
 
 fs.writeFileSync(packageJsonPath, JSON.stringify(packageJson, null, 2));
 

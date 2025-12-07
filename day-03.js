@@ -14,14 +14,14 @@ const findHighestJoltageInBatteryBank = (bank, numberOfBatteriesToTurnOn) => {
   for (let i = 0; i < totalNumberOfBatteriesInBank; i++) {
     const remainingBatteries = totalNumberOfBatteriesInBank - i;
     const joltage = bank[i];
-    console.log('Joltage:', joltage, 'currentBatteryIndex:', currentBatteryIndex, 'remainingBatteries:', remainingBatteries, 'numberOfBatteriesToTurnOn:',  numberOfBatteriesToTurnOn - (currentBatteryIndex + 1), 'highestjoltage:', highestjoltage.join(''));
+    // console.log('Joltage:', joltage, 'currentBatteryIndex:', currentBatteryIndex, 'remainingBatteries:', remainingBatteries, 'numberOfBatteriesToTurnOn:',  numberOfBatteriesToTurnOn - (currentBatteryIndex + 1), 'highestjoltage:', highestjoltage.join(''));
     if (remainingBatteries <= (numberOfBatteriesToTurnOn - (currentBatteryIndex + 1)))
       currentBatteryIndex = currentBatteryIndex < numberOfBatteriesToTurnOn - 1 ? currentBatteryIndex + 1 : currentBatteryIndex;
     if (joltage > highestjoltage[currentBatteryIndex]) {
       highestjoltage[currentBatteryIndex] = joltage;
     }
   }
-  console.log('######', highestjoltage.join(''))
+  // console.log('######', highestjoltage.join(''))
   return Number(highestjoltage.join(''));
 }
 
