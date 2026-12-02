@@ -14,7 +14,7 @@
     "05": "node day-05.js"
   },
   "keywords": [],
-  "author": "",
+  "author": "sahil143 <sahilbudhwar143@gmail.com>",
   "license": "ISC",
   "devDependencies": {
     "yarn-run-all": "^3.1.1"
