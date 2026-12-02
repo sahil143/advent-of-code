@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { performance } from 'perf_hooks';
-import { MatrixUtils } from './utils.js';
+import { MatrixUtils } from '@advent/js-utils';
 import { isFloat64Array } from 'util/types';
 
 const __filename = fileURLToPath(import.meta.url);

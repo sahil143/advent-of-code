@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { performance } from 'perf_hooks';
-import { ArrayUtils } from './utils.js'
+import { ArrayUtils } from '@advent/js-utils'
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
